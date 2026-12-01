@@ -1,0 +1,315 @@
+{
+  "version": "sample-3",
+  "area": "UiTM Shah Alam pilot area",
+  "sample": true,
+  "stalls": [
+    {
+      "id": "kolej",
+      "name": "Sample · Kolej café",
+      "hours": "11:00 am–8:30 pm",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "nasiCampur": [
+        { "id": "nasi-putih", "name": "Nasi putih", "price": 150 },
+        { "id": "ayam-goreng", "name": "Ayam goreng", "price": 400 },
+        { "id": "sayur-campur", "name": "Sayur campur", "price": 150 }
+      ]
+    },
+    {
+      "id": "medan",
+      "name": "Sample · Medan makan",
+      "hours": "11:30 am–9:00 pm",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "slots": [
+        "lunch",
+        "dinner"
+      ]
+    },
+    {
+      "id": "gerai",
+      "name": "Sample · Gerai nasi",
+      "hours": "11:00 am–3:00 pm",
+      "days": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "slots": [
+        "lunch"
+      ],
+      "nasiCampur": [
+        { "id": "nasi-putih", "name": "Nasi putih", "price": 120 },
+        { "id": "ayam-goreng", "name": "Ayam goreng", "price": 380 },
+        { "id": "sayur-campur", "name": "Sayur campur", "price": 130 }
+      ]
+    }
+  ],
+  "beverages": [
+    { "id": "air-kosong", "name": "Air kosong", "price": 50 },
+    { "id": "teh-o-ais", "name": "Teh O ais", "price": 160 },
+    { "id": "teh-ais", "name": "Teh ais", "price": 220 },
+    { "id": "kopi-ais", "name": "Kopi ais", "price": 220 },
+    { "id": "milo-ais", "name": "Milo ais", "price": 280 }
+  ],
+  "dishes": [
+    {
+      "id": "campur",
+      "name": "Nasi campur ayam",
+      "stall": "gerai",
+      "price": 650,
+      "slots": [
+        "lunch"
+      ],
+      "tags": [
+        "protein",
+        "vegetables"
+      ],
+      "photo": "campur"
+    },
+    {
+      "id": "lemak",
+      "name": "Nasi lemak telur",
+      "stall": "kolej",
+      "price": 400,
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "tags": [
+        "protein"
+      ],
+      "photo": "lemak"
+    },
+    {
+      "id": "goreng",
+      "name": "Mee goreng mamak",
+      "stall": "medan",
+      "price": 520,
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "tags": [
+        "vegetables"
+      ],
+      "photo": "goreng"
+    },
+    {
+      "id": "tofu-stall",
+      "name": "Nasi tauhu sayur",
+      "stall": "kolej",
+      "price": 550,
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "tags": [
+        "protein",
+        "vegetables",
+        "vegetarian"
+      ],
+      "photo": "tofu"
+    },
+    {
+      "id": "bihun",
+      "name": "Bihun goreng telur",
+      "stall": "gerai",
+      "price": 480,
+      "slots": [
+        "lunch"
+      ],
+      "tags": [
+        "protein"
+      ]
+    },
+    {
+      "id": "roti",
+      "name": "Roti telur",
+      "stall": "medan",
+      "price": 420,
+      "slots": [
+        "dinner"
+      ],
+      "tags": [
+        "protein"
+      ]
+    },
+    {
+      "id": "nasi-goreng",
+      "name": "Nasi goreng kampung",
+      "stall": "medan",
+      "price": 630,
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "tags": [
+        "vegetables"
+      ]
+    },
+    {
+      "id": "sup",
+      "name": "Sup sayur dan nasi",
+      "stall": "kolej",
+      "price": 500,
+      "slots": [
+        "dinner"
+      ],
+      "tags": [
+        "vegetables",
+        "vegetarian"
+      ]
+    },
+    {
+      "id": "ayam",
+      "name": "Nasi ayam panggang",
+      "stall": "kolej",
+      "price": 700,
+      "slots": [
+        "lunch",
+        "dinner"
+      ],
+      "tags": [
+        "protein"
+      ]
+    }
+  ],
+  "recipes": [
+    {
+      "id": "egg-rice",
+      "name": "Egg and rice bowl",
+      "equipment": [
+        "rice-cooker"
+      ],
+      "ingredients": {
+        "rice": 90,
+        "egg": 1,
+        "greens": 60
+      },
+      "tags": [
+        "protein",
+        "vegetables",
+        "vegetarian"
+      ],
+      "minutes": 24,
+      "photo": "egg",
+      "steps": [
+        "Cook one portion of rice using the cooker instructions.",
+        "Steam the spinach and a beaten egg in a suitable steaming tray until the egg is fully set.",
+        "Serve the egg and spinach over the rice."
+      ]
+    },
+    {
+      "id": "kettle-noodles",
+      "name": "Spinach noodle bowl",
+      "equipment": [
+        "kettle"
+      ],
+      "ingredients": {
+        "noodles": 1,
+        "greens": 50,
+        "tofu": 80
+      },
+      "tags": [
+        "protein",
+        "vegetables",
+        "vegetarian"
+      ],
+      "minutes": 10,
+      "photo": "noodles",
+      "steps": [
+        "Boil water in the kettle. Place instant noodles in a heat-safe bowl and prepare them as directed on the packet.",
+        "Add washed baby spinach and ready-to-eat tofu. Follow the storage and serving instructions on their packaging."
+      ]
+    },
+    {
+      "id": "micro-rice",
+      "name": "Tofu and vegetable rice",
+      "equipment": [
+        "microwave"
+      ],
+      "ingredients": {
+        "readyrice": 1,
+        "tofu": 100,
+        "greens": 70
+      },
+      "tags": [
+        "protein",
+        "vegetables",
+        "vegetarian"
+      ],
+      "minutes": 9,
+      "photo": "tofu",
+      "steps": [
+        "Heat the rice and spinach in a microwave-safe dish using the packet instructions.",
+        "Add ready-to-eat tofu and serve."
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "rice",
+      "name": "Rice",
+      "unit": "g",
+      "pack": 1000,
+      "price": 700
+    },
+    {
+      "id": "egg",
+      "name": "Eggs",
+      "unit": "pcs",
+      "pack": 6,
+      "price": 510
+    },
+    {
+      "id": "greens",
+      "name": "Baby spinach",
+      "unit": "g",
+      "pack": 150,
+      "price": 320
+    },
+    {
+      "id": "noodles",
+      "name": "Instant noodles",
+      "unit": "pcs",
+      "pack": 5,
+      "price": 650
+    },
+    {
+      "id": "tofu",
+      "name": "Ready-to-eat tofu",
+      "unit": "g",
+      "pack": 200,
+      "price": 350
+    },
+    {
+      "id": "readyrice",
+      "name": "Microwave rice pouch",
+      "unit": "pcs",
+      "pack": 1,
+      "price": 350
+    }
+  ],
+  "availability": []
+}

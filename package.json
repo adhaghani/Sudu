@@ -1,0 +1,25 @@
+{
+  "name": "sudu",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18.0" },
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "start": "node scripts/serve.cjs",
+    "dev": "npm run build && npm start",
+    "test": "node --test tests/planner.test.ts",
+    "check": "node scripts/build.cjs --check"
+  },
+  "dependencies": {
+    "lucide-react": "1.59.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "5.9.3",
+    "webpack": "^5.101.0"
+  }
+}

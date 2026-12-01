@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T14:01:38.312Z",
+  "title": "Design System: Sudu",
+  "extensions": {
+    "colorMeta": {
+      "coral": {
+        "role": "primary",
+        "displayName": "Terracotta coral",
+        "tonalRamp": [
+          "oklch(15% 0.1413 31.4)",
+          "oklch(26% 0.1413 31.4)",
+          "oklch(38% 0.1413 31.4)",
+          "oklch(49% 0.1413 31.4)",
+          "oklch(61% 0.1413 31.4)",
+          "oklch(72% 0.1413 31.4)",
+          "oklch(84% 0.1413 31.4)",
+          "oklch(95% 0.1413 31.4)"
+        ]
+      },
+      "coral-dark": {
+        "role": "primary",
+        "displayName": "Deep coral",
+        "tonalRamp": [
+          "oklch(15% 0.1333 31.3)",
+          "oklch(26% 0.1333 31.3)",
+          "oklch(38% 0.1333 31.3)",
+          "oklch(49% 0.1333 31.3)",
+          "oklch(61% 0.1333 31.3)",
+          "oklch(72% 0.1333 31.3)",
+          "oklch(84% 0.1333 31.3)",
+          "oklch(95% 0.1333 31.3)"
+        ]
+      },
+      "coral-tint": {
+        "role": "primary",
+        "displayName": "Coral tint",
+        "tonalRamp": [
+          "oklch(15% 0.0412 38.7)",
+          "oklch(26% 0.0412 38.7)",
+          "oklch(38% 0.0412 38.7)",
+          "oklch(49% 0.0412 38.7)",
+          "oklch(61% 0.0412 38.7)",
+          "oklch(72% 0.0412 38.7)",
+          "oklch(84% 0.0412 38.7)",
+          "oklch(95% 0.0412 38.7)"
+        ]
+      },
+      "wash": {
+        "role": "primary",
+        "displayName": "Blush wash",
+        "tonalRamp": [
+          "oklch(15% 0.0686 36.8)",
+          "oklch(26% 0.0686 36.8)",
+          "oklch(38% 0.0686 36.8)",
+          "oklch(49% 0.0686 36.8)",
+          "oklch(61% 0.0686 36.8)",
+          "oklch(72% 0.0686 36.8)",
+          "oklch(84% 0.0686 36.8)",
+          "oklch(95% 0.0686 36.8)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0141 74.4)",
+          "oklch(26% 0.0141 74.4)",
+          "oklch(38% 0.0141 74.4)",
+          "oklch(49% 0.0141 74.4)",
+          "oklch(61% 0.0141 74.4)",
+          "oklch(72% 0.0141 74.4)",
+          "oklch(84% 0.0141 74.4)",
+          "oklch(95% 0.0141 74.4)"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Cream",
+        "tonalRamp": [
+          "oklch(15% 0.0206 67.6)",
+          "oklch(26% 0.0206 67.6)",
+          "oklch(38% 0.0206 67.6)",
+          "oklch(49% 0.0206 67.6)",
+          "oklch(61% 0.0206 67.6)",
+          "oklch(72% 0.0206 67.6)",
+          "oklch(84% 0.0206 67.6)",
+          "oklch(95% 0.0206 67.6)"
+        ]
+      },
+      "peach": {
+        "role": "neutral",
+        "displayName": "Peach",
+        "tonalRamp": [
+          "oklch(15% 0.0332 60.1)",
+          "oklch(26% 0.0332 60.1)",
+          "oklch(38% 0.0332 60.1)",
+          "oklch(49% 0.0332 60.1)",
+          "oklch(61% 0.0332 60.1)",
+          "oklch(72% 0.0332 60.1)",
+          "oklch(84% 0.0332 60.1)",
+          "oklch(95% 0.0332 60.1)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0286 37.1)",
+          "oklch(26% 0.0286 37.1)",
+          "oklch(38% 0.0286 37.1)",
+          "oklch(49% 0.0286 37.1)",
+          "oklch(61% 0.0286 37.1)",
+          "oklch(72% 0.0286 37.1)",
+          "oklch(84% 0.0286 37.1)",
+          "oklch(95% 0.0286 37.1)"
+        ]
+      },
+      "subtle": {
+        "role": "neutral",
+        "displayName": "Subtle brown",
+        "tonalRamp": [
+          "oklch(15% 0.0355 41.5)",
+          "oklch(26% 0.0355 41.5)",
+          "oklch(38% 0.0355 41.5)",
+          "oklch(49% 0.0355 41.5)",
+          "oklch(61% 0.0355 41.5)",
+          "oklch(72% 0.0355 41.5)",
+          "oklch(84% 0.0355 41.5)",
+          "oklch(95% 0.0355 41.5)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Paper rule",
+        "tonalRamp": [
+          "oklch(15% 0.0340 54.1)",
+          "oklch(26% 0.0340 54.1)",
+          "oklch(38% 0.0340 54.1)",
+          "oklch(49% 0.0340 54.1)",
+          "oklch(61% 0.0340 54.1)",
+          "oklch(72% 0.0340 54.1)",
+          "oklch(84% 0.0340 54.1)",
+          "oklch(95% 0.0340 54.1)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(26% 0.0000 0.0)",
+          "oklch(38% 0.0000 0.0)",
+          "oklch(49% 0.0000 0.0)",
+          "oklch(61% 0.0000 0.0)",
+          "oklch(72% 0.0000 0.0)",
+          "oklch(84% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "field-paper": {
+        "role": "neutral",
+        "displayName": "Field paper",
+        "tonalRamp": [
+          "oklch(15% 0.0045 78.3)",
+          "oklch(26% 0.0045 78.3)",
+          "oklch(38% 0.0045 78.3)",
+          "oklch(49% 0.0045 78.3)",
+          "oklch(61% 0.0045 78.3)",
+          "oklch(72% 0.0045 78.3)",
+          "oklch(84% 0.0045 78.3)",
+          "oklch(95% 0.0045 78.3)"
+        ]
+      },
+      "field-border": {
+        "role": "neutral",
+        "displayName": "Field border",
+        "tonalRamp": [
+          "oklch(15% 0.0466 48.1)",
+          "oklch(26% 0.0466 48.1)",
+          "oklch(38% 0.0466 48.1)",
+          "oklch(49% 0.0466 48.1)",
+          "oklch(61% 0.0466 48.1)",
+          "oklch(72% 0.0466 48.1)",
+          "oklch(84% 0.0466 48.1)",
+          "oklch(95% 0.0466 48.1)"
+        ]
+      },
+      "selected-plan": {
+        "role": "neutral",
+        "displayName": "Selected plan peach",
+        "tonalRamp": [
+          "oklch(15% 0.0271 56.8)",
+          "oklch(26% 0.0271 56.8)",
+          "oklch(38% 0.0271 56.8)",
+          "oklch(49% 0.0271 56.8)",
+          "oklch(61% 0.0271 56.8)",
+          "oklch(72% 0.0271 56.8)",
+          "oklch(84% 0.0271 56.8)",
+          "oklch(95% 0.0271 56.8)"
+        ]
+      },
+      "logged": {
+        "role": "secondary",
+        "displayName": "Logged olive",
+        "tonalRamp": [
+          "oklch(15% 0.0656 134.6)",
+          "oklch(26% 0.0656 134.6)",
+          "oklch(38% 0.0656 134.6)",
+          "oklch(49% 0.0656 134.6)",
+          "oklch(61% 0.0656 134.6)",
+          "oklch(72% 0.0656 134.6)",
+          "oklch(84% 0.0656 134.6)",
+          "oklch(95% 0.0656 134.6)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Page title",
+        "purpose": "Title the three primary views."
+      },
+      "headline": {
+        "displayName": "Section heading",
+        "purpose": "Mark the sections within a view."
+      },
+      "title": {
+        "displayName": "Meal name",
+        "purpose": "Name a dish within a meal row."
+      },
+      "body": {
+        "displayName": "Ledger row",
+        "purpose": "Set grocery and transaction detail."
+      },
+      "label": {
+        "displayName": "Navigation label",
+        "purpose": "Label Week, Compare, and Shopping."
+      },
+      "button": {
+        "displayName": "Action label",
+        "purpose": "Identify the action for a button."
+      },
+      "field": {
+        "displayName": "Input value",
+        "purpose": "Set editable values in fields and selectors."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet",
+        "value": "0 15px 65px #381d2440",
+        "purpose": "Separate the open modal sheet from the app."
+      }
+    ],
+    "motion": [
+      {
+        "name": "reduced-motion",
+        "value": "scroll-behavior: auto; transition: none;",
+        "purpose": "Honor the reduced-motion media preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-max",
+        "value": "370px"
+      },
+      {
+        "name": "spacious-min",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Log a meal or confirm the selected plan.",
+      "html": "<button class=\"ds-primary\" type=\"button\">Log meal</button>",
+      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 13px; border: 1px solid transparent; border-radius: 10px; cursor: pointer; font: 800 .85rem/1.2 Manrope, system-ui, sans-serif; background: var(--coral, #ad4433); color: white; } .ds-primary:hover { background: var(--coral-dark, #983728); filter: brightness(.96); } .ds-primary:focus-visible { outline: 2px solid var(--coral-dark, #983728); outline-offset: 3px; } .ds-primary:disabled { cursor: wait; opacity: .58; }"
+    },
+    {
+      "name": "Soft Button",
+      "kind": "button",
+      "refersTo": "button-soft",
+      "description": "Offer a secondary action beside the primary action.",
+      "html": "<button class=\"ds-soft\" type=\"button\">Swap</button>",
+      "css": ".ds-soft { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 13px; border: 1px solid transparent; border-radius: 10px; cursor: pointer; font: 800 .85rem/1.2 Manrope, system-ui, sans-serif; background: var(--peach, #f9e3d2); color: var(--ink, #2e1d18); } .ds-soft:hover { filter: brightness(.96); } .ds-soft:focus-visible { outline: 2px solid var(--coral-dark, #983728); outline-offset: 3px; } .ds-soft:disabled { cursor: wait; opacity: .58; }"
+    },
+    {
+      "name": "Text Button",
+      "kind": "button",
+      "refersTo": "button-text",
+      "description": "Open related detail such as a recipe.",
+      "html": "<button class=\"ds-text\" type=\"button\">View recipe</button>",
+      "css": ".ds-text { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 8px 13px; border: 1px solid transparent; border-radius: 10px; cursor: pointer; font: 800 .85rem/1.2 Manrope, system-ui, sans-serif; padding-inline: 0; background: transparent; color: var(--coral-dark, #983728); } .ds-text:hover { text-decoration: underline; text-underline-offset: 4px; } .ds-text:focus-visible { outline: 2px solid var(--coral-dark, #983728); outline-offset: 3px; }"
+    },
+    {
+      "name": "Amount Field",
+      "kind": "input",
+      "refersTo": "amount-input",
+      "description": "Ask for a cash amount with the RM unit beside the input.",
+      "html": "<label class=\"ds-amount-label\">Weekly food budget<span class=\"ds-amount\"><span>RM</span><input type=\"text\" inputmode=\"decimal\" placeholder=\"0.00\"></span></label>",
+      "css": ".ds-amount-label { display: grid; gap: 6px; font: 800 .87rem Manrope, system-ui, sans-serif; color: var(--ink, #2e1d18); } .ds-amount { display: flex; align-items: center; gap: 6px; } .ds-amount > span { min-width: 2em; color: var(--coral-dark, #983728); font-size: .86rem; } .ds-amount input { box-sizing: border-box; min-height: 45px; min-width: 0; width: 100%; border: 1px solid #cba998; border-radius: 9px; padding: 7px 9px; color: var(--ink, #2e1d18); background: #fffdfa; font: 650 1rem Manrope, system-ui, sans-serif; } .ds-amount input:focus-visible { outline: 2px solid var(--coral-dark, #983728); outline-offset: 3px; } .ds-amount input::placeholder { color: var(--subtle, #685047); font-size: .81rem; }"
+    },
+    {
+      "name": "Option Chip",
+      "kind": "chip",
+      "refersTo": "option-chip",
+      "description": "Toggle a preference or mark an ingredient already on hand.",
+      "html": "<div class=\"ds-options\"><button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\">Rice</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Eggs</button></div>",
+      "css": ".ds-options { display: flex; flex-wrap: wrap; gap: 6px; } .ds-chip { background: transparent; color: var(--ink, #2e1d18); border: 1px solid var(--rule, #e3cbbc); border-radius: 10px; padding: 6px 10px; min-height: 44px; font: .87rem Manrope, system-ui, sans-serif; cursor: pointer; } .ds-chip:hover { background: var(--cream, #fbefe3); } .ds-chip[aria-pressed=true] { background: var(--peach, #f9e3d2); border-color: var(--coral, #ad4433); font-weight: 750; } .ds-chip:focus-visible { outline: 2px solid var(--coral-dark, #983728); outline-offset: 3px; }"
+    },
+    {
+      "name": "Bottom Navigation",
+      "kind": "nav",
+      "refersTo": "bottom-nav",
+      "description": "Switch among Week, Compare, and Shopping.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main\"><button type=\"button\" aria-current=\"page\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 2v4m8-4v4M3 10h18M8 15h2m4 0h2m-8 4h2m4 0h2\"/><rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/></svg>Week</button><button type=\"button\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 3v18h18M8 16v-3m4 3V8m4 8V5\"/></svg>Compare</button><button type=\"button\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m5 11 4-7m10 7-4-7M3 11h18l-2 9H5zm6 4v2m6-2v2\"/></svg>Shopping</button></nav>",
+      "css": ".ds-nav { display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px 17px 5px; background: var(--paper, #fff8ef); border-top: 1px solid var(--rule, #e3cbbc); } .ds-nav button { position: relative; display: grid; justify-items: center; align-content: center; gap: 4px; padding: 5px; min-height: 56px; border: 0; border-radius: 8px; background: transparent; color: var(--ink, #2e1d18); font: 800 .76rem Manrope, system-ui, sans-serif; cursor: pointer; } .ds-nav button:hover { background: var(--cream, #fbefe3); } .ds-nav button[aria-current=page] { color: var(--coral-dark, #983728); } .ds-nav button[aria-current=page]::after { content: ''; position: absolute; inset: auto 26% 0; height: 3px; border-radius: 3px; background: var(--coral, #ad4433); } .ds-nav button:focus-visible { outline: 2px solid var(--coral-dark, #983728); outline-offset: 3px; }"
+    },
+    {
+      "name": "Weekly Budget",
+      "kind": "custom",
+      "refersTo": "budget",
+      "description": "Show the weekly limit, logged cash, and cash still needed.",
+      "html": "<section class=\"ds-budget\" aria-label=\"Weekly budget\"><dl class=\"ds-totals\"><div><dt>Budget</dt><dd>RM 60.00</dd></div><div><dt>Spent</dt><dd>RM 12.00</dd></div><div><dt>Still needed</dt><dd>RM 35.00</dd></div></dl><div class=\"ds-budget-foot\"><div class=\"ds-progress\" aria-hidden=\"true\"><span></span><span></span></div><span>RM 13.00 left after plan</span></div></section>",
+      "css": ".ds-budget { padding: 15px 11px 13px; border-radius: var(--radius, 14px); background: var(--peach, #f9e3d2); color: var(--ink, #2e1d18); font-family: Manrope, system-ui, sans-serif; } .ds-totals { display: grid; grid-template-columns: 1fr .92fr 1.15fr; margin: 0; } .ds-totals > div { min-width: 0; padding-inline: clamp(5px, 2vw, 15px); } .ds-totals > div + div { border-left: 1px solid #d8b5a1; } .ds-totals dt { font-size: clamp(.63rem, 2.8vw, .82rem); color: var(--subtle, #685047); } .ds-totals dd { margin: 4px 0 0; font-size: clamp(.91rem, 4.3vw, 1.55rem); font-weight: 800; line-height: 1.19; letter-spacing: -.035em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; } .ds-totals > div:last-child dd { color: var(--coral-dark, #983728); } .ds-budget-foot { display: flex; align-items: center; gap: 10px; margin: 12px 4px 0; color: var(--subtle, #685047); font-size: .68rem; font-weight: 700; } .ds-progress { position: relative; flex: 1; height: 6px; border-radius: 12px; overflow: hidden; background: #e9c8b6; } .ds-progress span { position: absolute; inset: 0 auto 0 0; border-radius: 12px; } .ds-progress span:first-child { width: 78%; background: #ce917e; } .ds-progress span:last-child { width: 20%; background: var(--coral, #ad4433); }"
+    },
+    {
+      "name": "Meal Row",
+      "kind": "card",
+      "refersTo": "meal-row",
+      "description": "Show the meal image, name, Cook or Buy label, and price.",
+      "html": "<article class=\"ds-meal\"><div class=\"ds-photo\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 2v7a4 4 0 0 0 8 0V2M7 2v20m14-20c-4 2-5 6-5 10h5m0-10v20\"/></svg><img src=\"data:image/webp;base64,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\" alt=\"\"></div><div class=\"ds-meal-body\"><span class=\"ds-meal-slot\">Lunch</span><h3>Nasi lemak</h3><div class=\"ds-meal-meta\">Buy <strong>RM 4.50</strong></div></div></article>",
+      "css": ".ds-meal { display: grid; grid-template-columns: minmax(75px, 34%) minmax(0, 1fr); gap: clamp(9px, 3vw, 18px); padding: 7px; border: 1px solid var(--rule, #e3cbbc); border-radius: var(--radius, 14px); color: var(--ink, #2e1d18); font-family: Manrope, system-ui, sans-serif; } .ds-photo { display: grid; place-items: center; min-height: 68px; border-radius: 10px; position: relative; overflow: hidden; background: var(--peach, #f9e3d2); color: var(--coral-dark, #983728); } .ds-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; } .ds-meal-body { min-width: 0; padding: 1px 3px 3px 0; } .ds-meal-slot { color: var(--coral-dark, #983728); font-size: .68rem; font-weight: 800; } .ds-meal h3 { font-size: clamp(1.02rem, 4.3vw, 1.32rem); line-height: 1.2; font-weight: 800; letter-spacing: -.035em; margin: 3px 0 6px; overflow-wrap: anywhere; } .ds-meal-meta { display: flex; gap: 6px; font-size: .76rem; } .ds-meal-meta strong { padding-left: 6px; margin-left: 2px; border-left: 1px solid var(--rule, #e3cbbc); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Plan Choice",
+      "kind": "card",
+      "refersTo": "plan-choice",
+      "description": "Select a proposed week by its cash cost and see its estimated portion value.",
+      "html": "<label class=\"ds-plan\"><input type=\"radio\" name=\"ds-plan\" checked><span class=\"ds-plan-heading\"><strong>Mix both</strong><b>RM 47.00</b></span><span class=\"ds-plan-meta\">8 bought · 6 cooked</span><span class=\"ds-plan-meta\">Estimated value of portions RM 42.00</span></label>",
+      "css": ".ds-plan { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: start; gap: 5px 8px; background: var(--paper, #fff8ef); color: var(--ink, #2e1d18); border: 1px solid var(--rule, #e3cbbc); border-radius: var(--radius, 14px); padding: 12px; cursor: pointer; font-family: Manrope, system-ui, sans-serif; } .ds-plan:is(:hover, :has(input:checked)) { border-color: var(--coral, #ad4433); } .ds-plan:has(input:checked) { background: #fbe8db; } .ds-plan input { width: 17px; height: 17px; margin: 2px 0 0; accent-color: var(--coral, #ad4433); } .ds-plan input:focus-visible { outline: 2px solid var(--coral-dark, #983728); outline-offset: 3px; } .ds-plan-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; min-width: 0; } .ds-plan-heading strong { letter-spacing: -.025em; font-size: clamp(.9rem, 3.9vw, 1.22rem); } .ds-plan-heading b { font-size: .9rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-plan-meta { grid-column: 2; font-size: .73rem; color: var(--subtle, #685047); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "A campus meal ledger",
+    "overview": "Sudu pairs close-up photos of familiar Malaysian dishes with a warm paper ledger for weekly meals and cash. Food photos show what a student might cook or buy. The figures, dividers, and labels make the week's costs quick to scan.\n\nThe line “Masak ke beli? Kira dulu.” captures the voice. Interface labels use English, and dish names retain their Malaysian names.",
+    "keyCharacteristics": [
+      "Warm paper, terracotta coral, and dark brown ink.",
+      "A single Manrope family with tabular figures in the budget and plan comparisons.",
+      "A phone-first column with persistent Week, Compare, and Shopping navigation."
+    ],
+    "dos": [
+      "Do keep cash totals and estimated portion values visually distinct with clear labels.",
+      "Do reserve meal imagery for food choices and keep the shopping ledger focused on names, quantities, and prices.",
+      "Do pair active and logged colors with a line, text, icon, or semantic state.",
+      "Do retain the user's reduced-motion preference in any added interactions."
+    ]
+  }
+}
