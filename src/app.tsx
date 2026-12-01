@@ -324,10 +324,14 @@ export function App() {
     void commit(item => ({ ...item, settings: { ...item.settings, priority } }))
   }
 
+  function returnToMeals(key?: string) {
+    setOverlay(key ? { type: 'swap', key } : { type: 'catalogue' })
+  }
+
   function addMeal(dish: Dish, key?: string) {
     void (async () => {
       if (await commit(item => ({ ...item, settings: { ...item.settings, custom: [...item.settings.custom, dish] } }), 'Meal added.')) {
-        setOverlay(key ? { type: 'swap', key } : { type: 'catalogue' })
+        returnToMeals(key)
       }
     })()
   }
@@ -419,7 +423,7 @@ export function App() {
         </section>
         <div className="catalogue-footer">
           <span>{catalogue.sample ? 'Sample prices for the pilot' : catalogue.area}</span>
-          {!past && <button type="button" className="text-button" onClick={() => setOverlay({ type: 'catalogue' })}>Browse meals <ArrowRight size={15} /></button>}
+          {!past && <button type="button" className="text-button" onClick={() => setOverlay({ type: 'catalogue' })}>Browse menus <ArrowRight size={15} /></button>}
         </div>
       </div>}
       {view === 'compare' && <div className="view">
@@ -461,7 +465,7 @@ export function App() {
             onClick={() => void usePlan(selected)}>Use this plan <ArrowRight size={18} /></button>}
           <div className="catalogue-footer">
             <span>{catalogue.sample ? 'Based on sample prices' : 'Availability can change'}</span>
-            <button type="button" className="text-button" onClick={() => setOverlay({ type: 'catalogue' })}>Manage meals</button>
+            <button type="button" className="text-button" onClick={() => setOverlay({ type: 'catalogue' })}>Browse menus</button>
           </div>
         </>}
       </div>}
@@ -500,7 +504,7 @@ export function App() {
     </nav>
     {notice && !overlay && <div className="toast" role="status">{notice}</div>}
     {overlay && <Dialog key={overlay.type} onClose={onClose}
-      title={overlay.type === 'settings' ? 'Plan settings' : overlay.type === 'catalogue' ? 'Your meal list' :
+      title={overlay.type === 'settings' ? 'Plan settings' : overlay.type === 'catalogue' ? 'Menus' :
         overlay.type === 'swap' ? 'Choose a meal' : overlay.type === 'log' ? 'Log meal' :
         overlay.type === 'beverage' ? 'Choose a drink' : overlay.type === 'log-beverage' ? 'Log drink' :
         overlay.type === 'plate' ? (editingPlate ? 'Edit nasi campur' : 'Build nasi campur') :
@@ -554,7 +558,8 @@ export function App() {
         onSave={receipt => logPurchase({ kind: 'groceries', name: 'Groceries', ...receipt })} />}
       {overlay.type === 'earlier' && <AmountForm id="earlier-paid" label="Food spending earlier this week" saving={saving}
         onSave={amount => logPurchase({ kind: 'earlier', name: 'Earlier food spending', amount })} />}
-      {overlay.type === 'add' && <CustomMealForm saving={saving} onSave={dish => addMeal(dish, overlay.key)} />}
+      {overlay.type === 'add' && <CustomMealForm stalls={catalogue.stalls} forSlot={swappable} saving={saving}
+        onBack={() => returnToMeals(overlay.key)} onSave={dish => addMeal(dish, overlay.key)} />}
       {overlay.type === 'price' && <AmountForm id="your-price" label={overlay.dish.name} saving={saving}
         initial={week.settings.overrides[overlay.dish.id] ?? overlay.dish.price}
         onSave={price => {

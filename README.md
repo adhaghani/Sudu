@@ -28,11 +28,13 @@ Fill in the project-root `.env` file, next to `package.json`. Set `AI_BASE_URL` 
 
 Enable **Use AI meal suggestions** in Plan settings, save your weekly budget, and open Compare online to get a draft for the current Malaysian week. Review the draft and choose **Use this plan** to apply it. Sudu reuses a saved draft for the rest of the week and checks costs, stall availability, equipment, and pantry quantities. You can enter items you already have, such as three packs of Maggi, in Plan settings. Reconfirm the opt-in if you selected it before data sharing was enabled.
 
-## Catalogue
+## Publishing the campus menus
 
-The bundled catalogue uses sample stalls and sample prices. Replace these with prices, hours, and availability checked at 2–3 real stalls around the pilot area.
+Every fresh install starts with the same campus menus. The team publishes them through `public/catalogue.json`; there is no admin login or server database. In **Menus → My meals**, students can add their own dish under a campus stall or another shop and set their own prices without changing the shared catalogue.
 
-- Edit `public/catalogue.json`. Prices are integer sen. Days are zero-based from Monday. `slots` identifies lunch and dinner service.
+The bundled catalogue uses sample stalls and prices. Start by checking prices, hours, and availability at 2–3 real stalls near UiTM Shah Alam.
+
+- Add each shop once under `stalls`. Add its menu items under `dishes`, with each dish's `stall` set to that shop's `id`. Prices are integer sen: RM6.50 is `650`. Days are zero-based from Monday. `slots` identifies lunch and dinner service.
 - Each `availability` row overrides a dish for a specific date in Malaysia time. Status is `available`, `sold-out`, or `closed`. The `checked` field is the date the information was confirmed.
 - For nasi campur, add a `nasiCampur` list to a participating stall. Give each portion a stable `id` within that stall, a `name`, and a `price` in sen. The builder uses the stall's scheduled days and mealtimes.
 - Update `version` for published changes. Set `sample` to false once the public stall entries and prices are verified. Keep stable IDs across releases.

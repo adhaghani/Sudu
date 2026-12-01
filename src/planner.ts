@@ -94,16 +94,17 @@ export function dishAvailability(dish: Dish, catalogue: Catalogue, date: string)
     available: 'Confirmed for this day', 'sold-out': 'Sold out', closed: 'Unavailable on this day',
     usual: 'Usually available', personal: 'Your meal',
   }[status]
-  return { status, label, checked: daily?.checked ?? last ?? dish.checked, stall }
+  const shopName = stall?.name ?? (dish.shopName || dish.stall || 'Your meal')
+  return { status, label, checked: daily?.checked ?? last ?? dish.checked, stall, shopName }
 }
 
 function dishMeal(dish: Dish, catalogue: Catalogue, week: Week, slot: PlanSlot): Meal | undefined {
-  const { status, label, checked, stall } = dishAvailability(dish, catalogue, slot.date)
+  const { status, label, checked, stall, shopName } = dishAvailability(dish, catalogue, slot.date)
   if (!dish.slots.includes(slot.slot) || (stall && !stall.slots.includes(slot.slot)) ||
       status === 'sold-out' || status === 'closed') return
   return {
     id: dish.id, name: dish.name, mode: 'buy', price: week.settings.overrides[dish.id] ?? dish.price,
-    tags: dish.tags, detail: stall ? stall.name + ' · ' + stall.hours : dish.stall,
+    tags: dish.tags, detail: stall ? shopName + ' · ' + stall.hours : shopName,
     availability: label, checked, photo: dish.photo,
   }
 }

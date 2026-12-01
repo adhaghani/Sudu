@@ -168,6 +168,25 @@ test('dates, equipment, hidden meals and user price overrides filter candidates'
   assert.ok(!candidates(week, menu, week.slots[1]).some(meal => meal.id === 'campur'))
 })
 
+test('personal meals can use a campus stall schedule or a private shop name', () => {
+  const week = newWeek(monday)
+  const campus = { id: 'custom-campus', name: 'My nasi ayam', stall: 'gerai', shopName: 'Saved shop name',
+    price: 650, slots: ['lunch', 'dinner'] as ('lunch' | 'dinner')[], tags: [] }
+  week.settings.custom = [
+    campus,
+    { ...campus, id: 'custom-other', stall: '', shopName: 'gerai' },
+    { ...campus, id: 'custom-legacy', stall: 'Old shop', shopName: undefined },
+  ]
+  const lunch = candidates(week, menu, week.slots[0])
+  assert.match(lunch.find(meal => meal.id === campus.id)?.detail ?? '', /Gerai nasi/)
+  const dinner = candidates(week, menu, week.slots[1])
+  assert.ok(!dinner.some(meal => meal.id === campus.id))
+  assert.equal(dinner.find(meal => meal.id === 'custom-other')?.detail, 'gerai')
+  assert.equal(dinner.find(meal => meal.id === 'custom-legacy')?.detail, 'Old shop')
+  const withoutStall = { ...menu, stalls: menu.stalls.filter(stall => stall.id !== campus.stall) }
+  assert.equal(dishAvailability(campus, withoutStall, monday).shopName, 'Saved shop name')
+})
+
 test('a midweek plan preserves completed meals and counts earlier spending', () => {
   const week = newWeek(monday)
   week.settings.budget = 7_000

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
-import { ArrowRight, Check, ChevronDown, Eye, EyeOff, Heart, Plus, ShoppingBag, X } from 'lucide-react'
-import { equipment, formatDate, inputMoney, money, pantryUnits, parseMoney, priorities, slotNames, tags,
+import { ArrowRight, Check, ChevronDown, Eye, EyeOff, Heart, Plus, X } from 'lucide-react'
+import { dayOfWeek, equipment, formatDate, inputMoney, money, pantryUnits, parseMoney, priorities, slotNames, tags,
   type Beverage, type Catalogue, type Dish, type Meal, type PantryItem, type Settings, type Slot, type Stall, type Tag, type Transaction } from './model.ts'
 import { maxPortions, nasiCampurMeal } from './nasi-campur.ts'
 import { dishAvailability } from './planner.ts'
@@ -74,7 +74,7 @@ export function SettingsForm({ settings, aiSuggestions, catalogue, saving, onSav
     {error && <p className="form-error" role="alert">{error}</p>}
     <button className="button button-primary button-wide" disabled={saving}>Save settings <ArrowRight size={18} /></button>
     <div className="form-links">
-      <button type="button" className="text-button" onClick={onMeals}>Browse meals</button>
+      <button type="button" className="text-button" onClick={onMeals}>Browse menus</button>
       <button type="button" className="text-button" onClick={onEarlier}>Log earlier spending</button>
     </div>
   </form>
@@ -252,36 +252,66 @@ export function GroceryForm({ catalogue, saving, onSave }: {
   </form>
 }
 
-export function CustomMealForm({ saving, onSave }: { saving: boolean; onSave: (dish: Dish) => void }) {
+export function CustomMealForm({ stalls, forSlot, saving, onBack, onSave }: {
+  stalls: Stall[]; forSlot?: { date: string; slot: Slot }; saving: boolean;
+  onBack: () => void; onSave: (dish: Dish) => void;
+}) {
   const [name, setName] = useState('')
-  const [stall, setStall] = useState('')
   const [amount, setAmount] = useState('')
+  const [shop, setShop] = useState('')
+  const [otherShop, setOtherShop] = useState('')
   const [slots, setSlots] = useState<Slot[]>([...slotNames])
   const [foodTags, setTags] = useState<Tag[]>([])
   const [error, setError] = useState('')
+  const campusStalls = stalls.filter(stall => !forSlot ||
+    (stall.days.includes(dayOfWeek(forSlot.date)) && stall.slots.includes(forSlot.slot)))
+  const campusStall = campusStalls.find(stall => shop === 'campus:' + stall.id)
+  const availableSlots = campusStall?.slots ?? slotNames
+  const mealSlots = availableSlots.filter(slot => slots.includes(slot))
   return <form className="form-stack" onSubmit={event => {
     event.preventDefault()
     const price = parseMoney(amount)
-    if (!name.trim() || price === undefined || !slots.length) return setError('Enter a name, a price, and at least one mealtime.')
-    onSave({ id: 'custom-' + crypto.randomUUID(), name: name.trim(), stall: stall.trim() || 'Your meal',
-      price, slots, tags: foodTags })
+    if (!name.trim() || price === undefined || !mealSlots.length) return setError('Enter a name, a price, and at least one mealtime.')
+    if (shop === 'other' && !otherShop.trim()) return setError('Enter the shop name or choose No shop.')
+    onSave({ id: 'custom-' + crypto.randomUUID(), name: name.trim(),
+      stall: campusStall?.id ?? '',
+      shopName: campusStall?.name ?? (shop === 'other' ? otherShop.trim() : undefined),
+      price, slots: mealSlots, tags: foodTags })
   }}>
     <label className="field">Meal name<input value={name} onChange={event => setName(event.target.value)}
       placeholder="Example: Nasi ayam" required maxLength={65} /></label>
-    <label className="field">Stall or shop <span className="label-note">(optional)</span>
-      <input value={stall} onChange={event => setStall(event.target.value)} maxLength={55} placeholder="Where you usually get it" />
-    </label>
     <MoneyField id="custom-price" label="Usual price" amount={amount} onChange={setAmount} />
-    <fieldset><legend>Available for</legend><div className="checks">
-      {slotNames.map(slot => <button className="option-chip capitalize" key={slot} type="button"
-        aria-pressed={slots.includes(slot)} onClick={() => setSlots(toggle(slots, slot))}>{slot}</button>)}
-    </div></fieldset>
-    <fieldset><legend>Food tags</legend><div className="checks">
-      {tags.map(tag => <button className="option-chip" key={tag.id} type="button" aria-pressed={foodTags.includes(tag.id)}
-        onClick={() => setTags(toggle(foodTags, tag.id))}>{tag.name}</button>)}
-    </div></fieldset>
+    <label className="field">Stall or shop
+      <select value={shop} onChange={event => {
+        setShop(event.target.value)
+        setSlots([...slotNames])
+      }}>
+        <option value="">No shop</option>
+        {campusStalls.map(stall => <option key={stall.id} value={'campus:' + stall.id}>{stall.name}</option>)}
+        <option value="other">Other shop</option>
+      </select>
+    </label>
+    {shop === 'other' && <label className="field">Shop name
+      <input value={otherShop} onChange={event => setOtherShop(event.target.value)} maxLength={55} required />
+    </label>}
+    <details>
+      <summary>Mealtimes and food tags</summary>
+      <div className="form-stack">
+        <fieldset><legend>Available for</legend><div className="checks">
+          {availableSlots.map(slot => <button className="option-chip capitalize" key={slot} type="button"
+            aria-pressed={mealSlots.includes(slot)}
+            disabled={forSlot?.slot === slot || (mealSlots.length === 1 && mealSlots[0] === slot)}
+            onClick={() => setSlots(toggle(slots, slot))}>{slot}</button>)}
+        </div></fieldset>
+        <fieldset><legend>Food tags (optional)</legend><div className="checks">
+          {tags.map(tag => <button className="option-chip" key={tag.id} type="button"
+            aria-pressed={foodTags.includes(tag.id)} onClick={() => setTags(toggle(foodTags, tag.id))}>{tag.name}</button>)}
+        </div></fieldset>
+      </div>
+    </details>
     {error && <p className="form-error" role="alert">{error}</p>}
     <button className="button button-primary button-wide" disabled={saving}>Add meal <Plus size={18} /></button>
+    <button className="text-button" type="button" disabled={saving} onClick={onBack}>Back</button>
   </form>
 }
 
@@ -352,34 +382,58 @@ export function CatalogueList({ catalogue, settings, date, onFavourite, onHide, 
   catalogue: Catalogue; settings: Settings; date: string; onFavourite: (id: string) => void;
   onHide: (id: string) => void; onPrice: (dish: Dish) => void; onAdd: () => void;
 }) {
+  function dishRow(dish: Dish, personal: boolean) {
+    const { stall, shopName, label, checked } = dishAvailability(dish, catalogue, date)
+    const favourite = settings.favourites.includes(dish.id)
+    const hidden = settings.hidden.includes(dish.id)
+    const price = settings.overrides[dish.id]
+    return <article className="catalogue-row" key={dish.id}>
+      <div><strong>{dish.name}</strong>
+        {personal && <small>{shopName} · {dish.slots.join(' and ')}</small>}
+        {(!personal || stall) && <small>{label}{checked && ' · checked ' + formatDate(checked, { day: 'numeric', month: 'short' })}</small>}
+        {price !== undefined && <small>Your price · {money(dish.price)} {personal ? 'when added' : 'on menu'}</small>}
+      </div>
+      <button className="text-button" type="button" onClick={() => onPrice(dish)}
+        aria-label={'Set your price for ' + dish.name + ', currently ' + money(price ?? dish.price)}>{money(price ?? dish.price)}</button>
+      <button className="icon-button" type="button" aria-pressed={favourite}
+        aria-label={'Favourite ' + dish.name} onClick={() => onFavourite(dish.id)}><Heart size={18} fill={favourite ? 'currentColor' : 'none'} /></button>
+      <button className="icon-button" type="button" aria-pressed={hidden} aria-label={'Hide ' + dish.name}
+        onClick={() => onHide(dish.id)}>{hidden ? <EyeOff size={18} /> : <Eye size={18} />}</button>
+    </article>
+  }
   return <div className="catalogue-list">
-    <p className="subtle">Availability for {formatDate(date, { weekday: 'long', day: 'numeric', month: 'short' })}</p>
-    <button className="button button-soft button-wide" type="button" onClick={onAdd}><Plus size={18} /> Add a usual meal</button>
-    {[...catalogue.dishes, ...settings.custom].map(dish => {
-      const { stall, label, checked } = dishAvailability(dish, catalogue, date)
-      const favourite = settings.favourites.includes(dish.id)
-      const hidden = settings.hidden.includes(dish.id)
-      return <article className="catalogue-row" key={dish.id}>
-        <div><strong>{dish.name}</strong><small>{stall?.name ?? dish.stall}</small>
-          <small>{stall?.hours ?? dish.slots.join(' and ')}</small>
-          <small>{label}{checked && ' · checked ' + formatDate(checked, { day: 'numeric', month: 'short' })}</small>
-        </div>
-        <button className="text-button" type="button" onClick={() => onPrice(dish)}
-          aria-label={'Set price for ' + dish.name}>{money(settings.overrides[dish.id] ?? dish.price)}</button>
-        <button className="icon-button" type="button" aria-pressed={favourite}
-          aria-label={'Favourite ' + dish.name} onClick={() => onFavourite(dish.id)}><Heart size={18} fill={favourite ? 'currentColor' : 'none'} /></button>
-        <button className="icon-button" type="button" aria-pressed={hidden} aria-label={'Hide ' + dish.name}
-          onClick={() => onHide(dish.id)}>{hidden ? <EyeOff size={18} /> : <Eye size={18} />}</button>
-      </article>
-    })}
-    {catalogue.recipes.map(recipe => <article className="catalogue-row recipe-favourite" key={recipe.id}>
-      <div><strong>{recipe.name}</strong><small><ShoppingBag size={13} /> Home recipe</small></div>
-      <button className="icon-button" type="button" aria-pressed={settings.favourites.includes(recipe.id)}
-        aria-label={'Favourite ' + recipe.name} onClick={() => onFavourite(recipe.id)}><Heart size={18}
-        fill={settings.favourites.includes(recipe.id) ? 'currentColor' : 'none'} /></button>
-      <button className="icon-button" type="button" aria-pressed={settings.hidden.includes(recipe.id)}
-        aria-label={'Hide ' + recipe.name} onClick={() => onHide(recipe.id)}>
-        {settings.hidden.includes(recipe.id) ? <EyeOff size={18} /> : <Eye size={18} />}</button>
-    </article>)}
+    <section aria-labelledby="my-meals-heading">
+      <h3 id="my-meals-heading">My meals</h3>
+      <p className="subtle">Meals you add and prices you change stay on this device.</p>
+      <button className="button button-soft button-wide" type="button" onClick={onAdd}><Plus size={18} /> Add a usual meal</button>
+      {settings.custom.map(dish => dishRow(dish, true))}
+    </section>
+    <section className="form-stack" aria-labelledby="campus-menus-heading">
+      <div>
+        <h3 id="campus-menus-heading">Campus menus</h3>
+        <p className="subtle">{catalogue.area}{catalogue.sample ? ' · Sample prices' : ''}</p>
+        <p className="subtle">Availability for {formatDate(date, { weekday: 'long', day: 'numeric', month: 'short' })}</p>
+      </div>
+      {catalogue.stalls.map(stall => {
+        const dishes = catalogue.dishes.filter(dish => dish.stall === stall.id)
+        return dishes.length > 0 && <section key={stall.id}>
+          <h4>{stall.name}</h4>
+          <p className="subtle">{stall.hours}</p>
+          {dishes.map(dish => dishRow(dish, false))}
+        </section>
+      })}
+    </section>
+    {catalogue.recipes.length > 0 && <section aria-labelledby="home-recipes-heading">
+      <h3 id="home-recipes-heading">Home recipes</h3>
+      {catalogue.recipes.map(recipe => <article className="catalogue-row recipe-favourite" key={recipe.id}>
+        <div><strong>{recipe.name}</strong></div>
+        <button className="icon-button" type="button" aria-pressed={settings.favourites.includes(recipe.id)}
+          aria-label={'Favourite ' + recipe.name} onClick={() => onFavourite(recipe.id)}><Heart size={18}
+          fill={settings.favourites.includes(recipe.id) ? 'currentColor' : 'none'} /></button>
+        <button className="icon-button" type="button" aria-pressed={settings.hidden.includes(recipe.id)}
+          aria-label={'Hide ' + recipe.name} onClick={() => onHide(recipe.id)}>
+          {settings.hidden.includes(recipe.id) ? <EyeOff size={18} /> : <Eye size={18} />}</button>
+      </article>)}
+    </section>}
   </div>
 }

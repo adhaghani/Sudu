@@ -17,6 +17,7 @@ export interface Dish {
   id: string
   name: string
   stall: string
+  shopName?: string
   price: number
   slots: Slot[]
   tags: Tag[]
